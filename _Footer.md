@@ -1,1 +1,1 @@
-[Nicholas Ventimiglia](http://nicholasventimiglia.com) |[Unity3dFoundation.com](Unity3dFoundation.com)
+[Nicholas Ventimiglia](http://nicholasventimiglia.com)  |  [Unity3dFoundation.com](Unity3dFoundation.com)
