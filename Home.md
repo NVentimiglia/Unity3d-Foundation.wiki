@@ -5,6 +5,8 @@ Bringing modern Microsoft development practices to Unity3d. If you are a Xamarin
 
 If you like this toolkit and want to see a high quality example of the outcome, please support my development by purchasing my premium asset on the asset store. It not only includes a slick, animated UI, but, a complete WebApi back end for support player data.
 
+**[Download Package](https://github.com/NVentimiglia/Unity3d-Foundation/raw/master/Foundation-2015-9-11.unitypackage)**
+
 **[Unity3d Foundation Premium](http://unity3dfoundation.com)**
 
 ## Features
@@ -14,6 +16,7 @@ If you like this toolkit and want to see a high quality example of the outcome, 
 - Mvvm (model-view-viewmodel) supports standard INotifyPropertyChange.
 - UnityTasks supports running in the background or as coroutines
 - Localization supports CSV format and dynamic  translation
+- [Wiki documentation](https://github.com/NVentimiglia/Unity3d-Foundation/wiki)
 
 ## Platforms
 Desktop, Webplayer, Android, iOS, Windows Store
