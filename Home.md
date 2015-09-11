@@ -14,7 +14,6 @@ If you like this toolkit and want to see a high quality example of the outcome, 
 - Mvvm (model-view-viewmodel) supports standard INotifyPropertyChange.
 - UnityTasks supports running in the background or as coroutines
 - Localization supports CSV format and dynamic  translation
-- WebApi supports ModelState errors and token based authentication
 
 ## Platforms
 Desktop, Webplayer, Android, iOS, Windows Store
@@ -27,8 +26,3 @@ Desktop, Webplayer, Android, iOS, Windows Store
 
 ## Donations
 [I accept donations via papal. Your money is an objective measure of my self esteem.](https://www.paypal.com/us/cgi-bin/webscr?cmd=_send-money&nav=1&email=nick@simplesys.us)
-
-
-### NOTE, Pending. Will be publishing shortly.
-
-### For more, please visit the wiki
