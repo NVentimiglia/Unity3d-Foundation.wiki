@@ -63,7 +63,7 @@ Once you have your model defined and a mockup of your view using Unity's uGUI UI
 The binding context is responsible for gluing your model to your view elements. That is to say, it mediates the property values and change events between the observing UI controls and the observable model. Once set
 child binders will update with a listing of properties to bind to. 
 
-![Binding context](https://raw.githubusercontent.com/NVentimiglia/Unity3d-Foundation/master/textbinding.png)
+![Binding context](https://raw.githubusercontent.com/NVentimiglia/Unity3d-Foundation/master/bindingcontext.png)
 
 This script sits at the root of your UI and operates in one of three modes.
 
