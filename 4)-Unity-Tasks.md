@@ -175,62 +175,143 @@ void OnConnectedToServer(){
 ````
 // Assume running from a coroutine
 
-//Turn an action into a waitable background task
-var task = UnityTask.Run(() =>
-{
-	//Debug.Log does not work in
-	Debug.Log("Sleeping...");
-	UnityTask.Delay(2000);
-	Debug.Log("Slept");
-});
+  // Action
+            Debug.Log("Action...");
+            var mtask = UnityTask.Run(() => { Counter++; });
+            yield return mtask;
+            Assert(() => Counter == 1, "Action");
+            yield return new WaitForSeconds(2);
 
-//wait for it
-yield return StartCoroutine(task.WaitRoutine());
+            // Action with 
+            Debug.Log("Action w/ Continue...");
+            yield return new WaitForSeconds(1);
+            yield return UnityTask.Run(() =>
+            {
+                Counter++;
+            }).ContinueWith(task =>
+            {
+                Counter++;
+            });
+            Assert(() => Counter == 3, "Action w/ Continue");
 
-// check exceptions
-if(task.IsFaulted)
-	Debug.LogException(task.Exception)
+            // Coroutine
+            Debug.Log("Continue...");
+            yield return new WaitForSeconds(1);
+            yield return UnityTask.RunCoroutine(DemoCoroutine);
+            Assert(() => Counter == 4, "Coroutine");
 
-//Valid if this method returned something
-//var result = task.Result;
+            // Coroutine with Continue
+            Debug.Log("Coroutine w/ Continue...");
+            yield return new WaitForSeconds(1);
+            yield return UnityTask.RunCoroutine(DemoCoroutine).ContinueWith(task => { Counter++; });
+            Assert(() => Counter == 6, "Coroutine w/ Continue");
 
-// Run a Task on the main thread (great for networking!)
-UnityTask.RunOnMain(() =>
-{
-	Debug.Log("Sleeping...");
-	UnityTask.Delay(2000);
-	Debug.Log("Slept");
-});
-        
-// Run a coroutine as a tasks
-UnityTask.RunCoroutine(RoutineFunction());
+            // Coroutine with result
+            Debug.Log("Coroutine w/ result...");
+            yield return new WaitForSeconds(1);
+            var ctask = UnityTask.RunCoroutine<string>(DemoCoroutineWithResult);
+            yield return ctask;
+            Assert(() => Counter == 7, "Coroutine w/ result (A)");
+            Assert(() => ctask.Result == "Hello", "Coroutine w/ result (B)");
 
-IEnumerator RoutineFunction(){
-	Debug.LogOutput("Sleeping...");
-	yield return new WaitForSeconds(2);
-	Debug.LogOutput("Slept");
-}
-       
-// Run a background task that then runs a task on the main thread
-UnityTask.Run(() =>
-{
-	Debug.Log("Thread A Sleep");
-	UnityTask.Delay(2000);
-	Debug.Log("Thread A Awake");
-	UnityTask.RunOnMain(() =>
-	{
-		Debug.Log("Thread B Sleeping...");
-		UnityTask.Delay(2000);
-		Debug.Log("Thread B Slept");
-	});
-	
-	Debug.Log("Thread A Done");
-});     
-		
-// Run a coroutine with a result   
-UnityTask.RunCoroutine<string>(RoutineFunction());
 
-IEnumerator RoutineFunction(UnityTask<string> task){
-	//manually set State / Exception / Result
-}
+            // Coroutine with result and Continue
+            Debug.Log("CoroutineCoroutine w/ result and continue...");
+            yield return new WaitForSeconds(1);
+            var ctask2 = UnityTask.RunCoroutine<string>(DemoCoroutineWithResult).ContinueWith(t =>
+            {
+                Assert(() => t.Result == "Hello", "Coroutine w/ result and continue (A)");
+                t.Result = "Goodbye";
+                Counter++;
+
+            });
+            yield return ctask2;
+            Assert(() => Counter == 9, "Coroutine w/ result and continue (B)");
+            Assert(() => ctask2.Result == "Goodbye", "Coroutine w/ result and continue (C)");
+
+
+            // Function
+            Debug.Log("Function...");
+            yield return new WaitForSeconds(1);
+            var ftask = UnityTask.Run(() =>
+            {
+                Counter++;
+                return "Hello";
+            });
+
+            yield return ftask;
+            Assert(() => Counter == 10, "Function");
+            Assert(() => ftask.Result == "Hello", "Function");
+
+            //Exception
+            Debug.Log("Exception...");
+            yield return new WaitForSeconds(1);
+            var etask = UnityTask.Run(() => { Counter++; throw new Exception("Hello"); });
+            yield return etask;
+            Assert(() => Counter == 11, "Exception");
+            Assert(() => etask.IsFaulted && etask.Exception.Message == "Hello", "Exception");
+
+            //Main Thread
+            log = string.Empty;
+            Debug.Log("Basic Tests Passed");
+            Debug.Log("Threading Tests...");
+            Debug.Log("Background....");
+            yield return new WaitForSeconds(1);
+            yield return UnityTask.Run(() =>
+            {
+                UnityTask.Delay(50);
+                Debug.Log("Sleeping...");
+                UnityTask.Delay(2000);
+                Debug.Log("Slept");
+            });
+            yield return 1;
+            Debug.Log("BackgroundToMain");
+            yield return new WaitForSeconds(1);
+            yield return UnityTask.Run(() =>
+            {
+                UnityTask.Delay(100);
+
+                var task = UnityTask.RunOnMain(() =>
+                {
+                    Debug.Log("Hello From Main");
+                });
+
+                while (task.IsRunning)
+                {
+                    log += ".";
+                    UnityTask.Delay(100);
+                }
+            });
+            yield return 1;
+            Debug.Log("BackgroundToRotine");
+            yield return new WaitForSeconds(1);
+            yield return UnityTask.Run(() =>
+            {
+                var task = UnityTask.RunCoroutine(LongCoroutine());
+
+                while (task.IsRunning)
+                {
+                    log += ".";
+                    UnityTask.Delay(500);
+                }
+            });
+            yield return 1;
+            Debug.Log("BackgroundToBackground");
+            yield return new WaitForSeconds(1);
+            yield return UnityTask.Run(() =>
+             {
+                 Debug.Log("1 Sleeping...");
+
+                 UnityTask.Run(() =>
+                 {
+                     Debug.Log("2 Sleeping...");
+                     UnityTask.Delay(2000);
+                     Debug.Log("2 Slept");
+                 });
+                 UnityTask.Delay(2000);
+                 Debug.Log("1 Slept");
+             });
+            yield return 1;
+
+            Debug.Log("Success All");
 ````
