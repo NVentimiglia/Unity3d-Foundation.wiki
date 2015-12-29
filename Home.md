@@ -1,31 +1,36 @@
 # Unity3d-Foundation
-Databinding, MVVM, Tasks, Localization, Messenger, IOC, and WebApi Client for Unity3d
 
-Bringing modern Microsoft development practices to Unity3d. If you are a Xamarin or WPF developer you might be wondering where the MVVM, databinding, and TPL tools for Unity3d are. They are here. 
+This is a starter framework with common application services for building quality data driven games.
 
-If you like this toolkit and want to see a high quality example of the outcome, please support my development by purchasing my premium asset on the asset store. It not only includes a slick, animated UI, but, a complete WebApi back end for support player data.
+## Why
 
-**[Download Package](https://github.com/NVentimiglia/Unity3d-Foundation/raw/master/Foundation-2015-9-11.unitypackage)**
+I've been a C# developer for over 10 years. When I started with Unity I notice a lack of application and integration services that I was accustom to on other C# platforms. No data-binding, no tasks, no server communication. This solution solves this lack, and allows you, the senior developer, to developer better apps faster.
 
-**[Unity3d Foundation Premium](http://unity3dfoundation.com)**
-
-## Features
+## Extended Features
 
 - Modular design, choose what parts you want
-- Databinding fully supports uGUI
-- Mvvm (model-view-viewmodel) supports standard INotifyPropertyChange.
-- UnityTasks supports running in the background or as coroutines
-- Localization supports CSV format and dynamic  translation
-- [Wiki documentation](https://github.com/NVentimiglia/Unity3d-Foundation/wiki)
 
-## Platforms
-Desktop, Webplayer, Android, iOS, Windows Store
+- Databinding and Observables with full support for uGUI. 
+  - Full support for UGUI
+  - Full support for the MVVM pattern
 
-## Dependencies
-[FullSerializer](https://github.com/jacobdufault/fullserializer) Json Library
+- Task library for dispatching work into the background or foreground
+  - Modeled after System.Threading.Tasks, but made especially for unity
+  - Supports coroutines with return results
+  - Easily que background work or foreground work
 
-## License
-[MIT License](https://github.com/NVentimiglia/Unity3d-Foundation/blob/master/README.md)
+- Localization supports CSV format and dynamic translation
+  - Localization uses Yandex and supports programmatic translation
 
-## Donations
-[I accept donations via papal. Your money is an objective measure of my self esteem.](https://www.paypal.com/us/cgi-bin/webscr?cmd=_send-money&nav=1&email=nick@simplesys.us)
+- Service layer with complete ASP.NET MVC Server
+  - Supports header-based sessions and authentication tokens
+  - Fully fleshed out account system with support for Trellio, Email and Facebook
+  - Email for automated welcomes and password resets
+  - Storage table for untyped write-as-you-go objects
+  - Fully customizable with your own date objects and controllers
+
+- Realtime integration
+  - Scalable websocket networking solution
+  - Cloud managed (no servers to setup)
+  - Lobby and room system
+  - Cost effective and easy to use
