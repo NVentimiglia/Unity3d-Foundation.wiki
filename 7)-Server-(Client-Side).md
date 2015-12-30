@@ -70,7 +70,7 @@ Storage objects are clr objects with annotations. Here is an example.
 [StorageTable("DemoObject")]
 class DemoObject
 {
-        //**This is a unique key, please use GUID.NewGuid().ToString()** !
+        //This is a unique key, please use GUID.NewGuid().ToString() !
 	[StorageIdentity]
 	public string Id { get; set; }
 	public string String { get; set; }
@@ -115,3 +115,7 @@ StorageService.Instance.Sync(first);
 // Delete
 StorageService.Instance.Delete(demoObjects.First());
 `````
+
+## GameScores
+
+Game scores is an example of strongly typed storage. This differs from the weakly typed storage (above) in that the objects are defined on the server and the client. This allows you to better control the server-side logic (since you are not dealing with a json blob).
