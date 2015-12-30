@@ -30,7 +30,7 @@ AccountService.Instance.IsAuthenticated
 AccountService.Instance.Account
 `````
 
-### Guest Mode
+#### Guest Mode
 
 Guest mode is for signing users into the service without requiring them to claim an email/password or Facebook token. Users are only using their unique id to authenticate themselves. Users are considered authenticated, and may save data to the server. Users may later update their account with a FB token or email.
 
@@ -39,7 +39,7 @@ Guest mode is for signing users into the service without requiring them to claim
 AccountService.Instance.Guest())
 `````
 
-### Email Accounts
+#### Email Accounts
 Users may sign in with an email and password. If the user is new, a profile and email will be sent to them upon sign in. If the user loses their password they may request a password reset which will update and email them their new password.
 
 `````
@@ -48,7 +48,7 @@ AccountService.Instance.Reset("myEmail")
 AccountService.Instance.Update("newEmail", "newPassword")
 `````
 
-### Facebook Accounts
+#### Facebook Accounts
 Facebook uses the latest (7) sdk. You must first install and configure this. Once installed, you can connect or disconnect the account using the FB Connect methods
 
 `````
@@ -62,6 +62,56 @@ AccountService.Instance.FacebookDisconect()
 
 Storage is a general purpose storage service. Internally, the data is saved as json blobs. This makes it hard to customize server-side, but, you can completely define your object model on the client. Perfect for prototyping. 
 
-* **Realtime** Example of how to protect your realtime network by using server authored authentication.
+#### Defining an object
 
-* **GameScore** Example strongly typed rest interface.
+Storage objects are clr objects with annotations. Here is an example.
+
+`````
+[StorageTable("DemoObject")]
+class DemoObject
+{
+        //**This is a unique key, please use GUID.NewGuid().ToString()** !
+	[StorageIdentity]
+	public string Id { get; set; }
+	public string String { get; set; }
+	public int Number { get; set; }
+	public Color Color { get; set; }
+	public Vector3 Vector { get; set; }
+}
+`````
+
+#### Using the service
+Once the object is defined, now all you need to do is call the service ! Remember to sign in first !
+
+`````
+
+DemoObjects[] demoObjects;
+
+// Save or update an object
+StorageService.Instance.Update(demoObjects.First());
+
+// Save or update an collection of object
+StorageService.Instance.Update(demoObjects);
+
+// Get an object
+StorageService.Instance.Get<DemoObject>("UUID [StorageKey]");
+
+// Get an set of objects
+StorageService.Instance.Get<DemoObject>(new []{ "UUID1", "UUID2", ...});
+
+// Full OData Query Support !
+var query = new ODataQuery<DemoObject>().WhereGreaterThan("Id", 5).OrderBy("String").Take(5);
+StorageService.Instance.Query(query);
+
+// Update a single property
+StorageService.Instance.UpdateProperty("UUID", "PropertyName", "NewValue");
+
+// Increment / Decrement a property
+StorageService.Instance.UpdateDelta("UUID", "PropertyName", +/- 1);
+
+// Sync (Gets the latest, either local or server)
+StorageService.Instance.Sync(first);
+
+// Delete
+StorageService.Instance.Delete(demoObjects.First());
+`````
