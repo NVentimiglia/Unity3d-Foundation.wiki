@@ -15,8 +15,9 @@ The webserver has a number of dependencies. These must be loaded using nuget. Ri
 ## Install the database
 In the root there a ql generation script : **Foundation.sql**. Running this script will generate the sql tables. You may run these scripts together if you wish to use a single database.
 
-## DB Migrations
-You will need to setup DB migrations. This is controlled by the GLobal.asax.cs file. By default it is set to "drop and recreate the database" every time it runs. You will need to replace this functionality in production.
+You will need to setup DB migrations. This is controlled by the Global.asax.cs file. By default it is set to "drop and recreate the database" every time it runs. You will need to replace this functionality in production.
+
+[**More on EF Migrations**](https://msdn.microsoft.com/en-us/data/jj591621.aspx?f=255&MSPPError=-2147217396)
 
 ## Web.Config
 There are a number of settings that must be configured in the web.config.
