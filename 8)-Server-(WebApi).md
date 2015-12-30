@@ -1,4 +1,4 @@
- ## Prelude
+## Prelude
 
 The Server is a asp.net mvc solution. MVC is a world class open source web framework developed by Microsoft. I chose it because it is fast, scalable and written in C#. You should have a basic understanding of how to develop with this technology *before* you begin. I also recommend using at least Visual Studio 2013 as your IDE.
  
