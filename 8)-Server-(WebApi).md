@@ -42,14 +42,4 @@ Now the application is setup and you are good to run and/or deploy the app.
 
 ## Email Templates
 
-The email system allows for send users email when they sign up, request a token and when they update their account info. This allows for two-factor authentication and enables users to manage their accounts without any interaction on your part.
-
-There are three emails sent from the system: **Welcome** when the user first signs up. **Token** will send a validation token for when the user requests a change to their account's email or password. **Update** notifying the user of any change to their account's details.
-
-You may customize these emails by uploading Email Templates. These templates support RAZOR syntax. Razor syntax is an HTMLesq markup language with support for injecting 'Model Values'. 
-
-#### Download
-
-[Download Templates](http://unity3dFoundation/wiki/EmailDownload)
-
-Once the package has been downloaded and your templates augmented, please upload them to your application using in the Dashboard/Files sub menu.
+Email templates are defined in razor syntax. This is an html-esq markup language. You can find these files under Root/Views/Mailer.
