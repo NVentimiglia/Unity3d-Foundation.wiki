@@ -1,13 +1,13 @@
-
  ## Prelude
- The Server is a asp.net mvc solution. MVC is a world class open source web framework developed by Microsoft. I chose it because it is fast, scalable and written in C#. You should have a basic understanding of how to develop with this technology *before* you begin. I also recommend using at least Visual Studio 2013 as your IDE.
+
+The Server is a asp.net mvc solution. MVC is a world class open source web framework developed by Microsoft. I chose it because it is fast, scalable and written in C#. You should have a basic understanding of how to develop with this technology *before* you begin. I also recommend using at least Visual Studio 2013 as your IDE.
  
  - http://www.asp.net/mvc/overview
  - https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx
  
 You will also need a webhost to host the solution on the world wide web. Most any host that supports windows and mssql will do. I have tested this package on cheap $2 a month hosting as well as Azure.
 
-Lastly, the next iteration of MVC (vNext) will support hosting on Linux web servers. I will update the package when this is released.
+Lastly, the next iteration of MVC (vNext) will support hosting on Linux web servers as well as new data providers (Monogo, msql). I will update the package when this is released.
 
 ## Nuget package restore
 The webserver has a number of dependencies. These must be loaded using nuget. Right click on the solution file in the solution view and select **Manage Nuget Packages For This Solution**. You will be prompted to restore missing packages. Once complete rebuild the package and any missing reference exceptions will be remedied.
@@ -27,8 +27,6 @@ The Connection string **AppDatabase** defines how you connect to the database. B
 #### AppSettings
 There are a number of appSettings, most of which you may ignore. I will point out the important ones.
 
-- ResetExpiration : Hours that the User Recovery Token is valid.
-- EnableDevelopers : Enables new developers to register. Turn this off in production.
 - AesKey : Key used to encrypt user passwords. (AED 256)
 - AdminPassword : Default password of Admin user (create on installation).
 - AdminEmail : Default username / email of Admin user (create on installation).
